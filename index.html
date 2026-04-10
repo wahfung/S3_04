@@ -1,642 +1,855 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>智慧医疗平台 - 护理白板系统</title>
-    <meta name="description" content="智慧医疗平台护理白板系统，集成床位管理、护理任务、医嘱管理、排班等功能">
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css" rel="stylesheet">
-</head>
+    <meta
+      name="description"
+      content="智慧医疗平台护理白板系统，集成床位管理、护理任务、医嘱管理、排班等功能"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css"
+      rel="stylesheet"
+    />
+  </head>
 
-<body>
+  <body>
     <!-- 顶部导航栏 -->
     <header class="top-header">
-        <div class="header-left">
-            <div class="logo">
-                <i class="ri-heart-pulse-line"></i>
-                <span>智慧医疗平台</span>
-            </div>
+      <div class="header-left">
+        <div class="logo">
+          <i class="ri-heart-pulse-line"></i>
+          <span>智慧医疗平台</span>
         </div>
-        <nav class="main-nav" id="mainNav">
-            <a href="#" class="nav-item active" data-page="bedmap">
-                <i class="ri-hotel-bed-line"></i><span>床位图</span>
-            </a>
-            <a href="#" class="nav-item" data-page="wardinfo">
-                <i class="ri-information-line"></i><span>病区信息</span>
-            </a>
-            <a href="#" class="nav-item" data-page="nursingtask">
-                <i class="ri-task-line"></i><span>护理任务</span>
-            </a>
-            <a href="#" class="nav-item" data-page="handover">
-                <i class="ri-exchange-line"></i><span>护理交班</span>
-            </a>
-            <a href="#" class="nav-item" data-page="surgery">
-                <i class="ri-surgical-mask-line"></i><span>术检排程</span>
-            </a>
-            <a href="#" class="nav-item" data-page="schedule">
-                <i class="ri-calendar-schedule-line"></i><span>护理排班</span>
-            </a>
-            <a href="#" class="nav-item" data-page="dataplatform">
-                <i class="ri-database-2-line"></i><span>数据平台</span>
-            </a>
-            <a href="#" class="nav-item" data-page="backendsettings">
-                <i class="ri-settings-3-line"></i><span>后台设置</span>
-            </a>
-            <a href="#" class="nav-item" data-page="systemsettings">
-                <i class="ri-tools-line"></i><span>系统设置</span>
-            </a>
-        </nav>
-        <div class="header-right">
-            <div class="theme-toggle" id="themeToggle" title="切换日间/夜间模式">
-                <i class="ri-sun-line"></i>
-            </div>
-            <div class="user-info">
-                <div class="avatar"><i class="ri-nurse-line"></i></div>
-                <span>张护士</span>
-            </div>
+      </div>
+      <nav class="main-nav" id="mainNav">
+        <a href="#" class="nav-item active" data-page="bedmap">
+          <i class="ri-hotel-bed-line"></i><span>床位图</span>
+        </a>
+        <a href="#" class="nav-item" data-page="wardinfo">
+          <i class="ri-information-line"></i><span>病区信息</span>
+        </a>
+        <a href="#" class="nav-item" data-page="nursingtask">
+          <i class="ri-task-line"></i><span>护理任务</span>
+        </a>
+        <a href="#" class="nav-item" data-page="handover">
+          <i class="ri-exchange-line"></i><span>护理交班</span>
+        </a>
+        <a href="#" class="nav-item" data-page="surgery">
+          <i class="ri-surgical-mask-line"></i><span>术检排程</span>
+        </a>
+        <a href="#" class="nav-item" data-page="schedule">
+          <i class="ri-calendar-schedule-line"></i><span>护理排班</span>
+        </a>
+        <a href="#" class="nav-item" data-page="dataplatform">
+          <i class="ri-database-2-line"></i><span>数据平台</span>
+        </a>
+        <a href="#" class="nav-item" data-page="backendsettings">
+          <i class="ri-settings-3-line"></i><span>后台设置</span>
+        </a>
+        <a href="#" class="nav-item" data-page="callmonitor">
+          <i class="ri-phone-line"></i><span>呼叫监控</span>
+        </a>
+        <a href="#" class="nav-item" data-page="systemsettings">
+          <i class="ri-tools-line"></i><span>系统设置</span>
+        </a>
+      </nav>
+      <div class="header-right">
+        <div class="theme-toggle" id="themeToggle" title="切换日间/夜间模式">
+          <i class="ri-sun-line"></i>
         </div>
+        <div class="user-info">
+          <div class="avatar"><i class="ri-nurse-line"></i></div>
+          <span>张护士</span>
+        </div>
+      </div>
     </header>
 
     <!-- 主内容区域 -->
     <main class="main-content" id="mainContent">
+      <!-- ==================== 页面1: 床位图 ==================== -->
+      <section class="page active" id="page-bedmap">
+        <!-- 床位图子导航 -->
+        <div class="bedmap-subnav">
+          <div class="view-tabs" id="bedmapTabs">
+            <button class="tab-btn active" data-view="ward-log">
+              <i class="ri-file-list-3-line"></i> 病区日志一览
+            </button>
+            <button class="tab-btn" data-view="merged-bed">
+              <i class="ri-layout-grid-line"></i> 病区日志合并床位卡
+            </button>
+            <button class="tab-btn" data-view="bed-cards">
+              <i class="ri-grid-line"></i> 床位卡一览
+            </button>
+          </div>
+          <div class="bedmap-actions">
+            <button
+              class="btn-icon"
+              title="配置管理"
+              onclick="openBedmapConfig()"
+            >
+              <i class="ri-settings-4-line"></i>
+            </button>
+            <button
+              class="btn-icon"
+              title="信息脱敏"
+              id="desensitizeBtn"
+              onclick="toggleDesensitize()"
+            >
+              <i class="ri-eye-line"></i>
+            </button>
+            <button class="btn-icon" title="刷新" onclick="refreshBedmap()">
+              <i class="ri-refresh-line"></i>
+            </button>
+          </div>
+        </div>
 
-        <!-- ==================== 页面1: 床位图 ==================== -->
-        <section class="page active" id="page-bedmap">
-            <!-- 床位图子导航 -->
-            <div class="bedmap-subnav">
-                <div class="view-tabs" id="bedmapTabs">
-                    <button class="tab-btn active" data-view="ward-log">
-                        <i class="ri-file-list-3-line"></i> 病区日志一览
-                    </button>
-                    <button class="tab-btn" data-view="merged-bed">
-                        <i class="ri-layout-grid-line"></i> 病区日志合并床位卡
-                    </button>
-                    <button class="tab-btn" data-view="bed-cards">
-                        <i class="ri-grid-line"></i> 床位卡一览
-                    </button>
+        <!-- 滑动容器 -->
+        <div class="bedmap-slider" id="bedmapSlider">
+          <!-- 视图1: 病区日志一览 -->
+          <div class="bedmap-view active" id="view-ward-log">
+            <div class="ward-log-container">
+              <!-- 重点关注项目面板 -->
+              <div class="focus-panel">
+                <div class="panel-header">
+                  <h3><i class="ri-focus-3-line"></i> 重点关注项目</h3>
+                  <button class="btn-sm" onclick="openFocusConfig()">
+                    <i class="ri-add-line"></i> 自定义
+                  </button>
                 </div>
-                <div class="bedmap-actions">
-                    <button class="btn-icon" title="配置管理" onclick="openBedmapConfig()">
-                        <i class="ri-settings-4-line"></i>
-                    </button>
-                    <button class="btn-icon" title="信息脱敏" id="desensitizeBtn" onclick="toggleDesensitize()">
-                        <i class="ri-eye-line"></i>
-                    </button>
-                    <button class="btn-icon" title="刷新" onclick="refreshBedmap()">
-                        <i class="ri-refresh-line"></i>
-                    </button>
+                <div class="focus-items" id="focusItems">
+                  <!-- 动态填充 -->
                 </div>
-            </div>
-
-            <!-- 滑动容器 -->
-            <div class="bedmap-slider" id="bedmapSlider">
-                <!-- 视图1: 病区日志一览 -->
-                <div class="bedmap-view active" id="view-ward-log">
-                    <div class="ward-log-container">
-                        <!-- 重点关注项目面板 -->
-                        <div class="focus-panel">
-                            <div class="panel-header">
-                                <h3><i class="ri-focus-3-line"></i> 重点关注项目</h3>
-                                <button class="btn-sm" onclick="openFocusConfig()">
-                                    <i class="ri-add-line"></i> 自定义
-                                </button>
-                            </div>
-                            <div class="focus-items" id="focusItems">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                        <!-- 病区日志列表 -->
-                        <div class="ward-log-list" id="wardLogList">
-                            <!-- 动态填充 -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 视图2: 病区日志合并床位卡 -->
-                <div class="bedmap-view" id="view-merged-bed">
-                    <div class="merged-view-container">
-                        <div class="merged-left">
-                            <div class="mini-log-panel" id="miniLogPanel">
-                                <!-- 精简的日志面板 -->
-                            </div>
-                        </div>
-                        <div class="merged-right">
-                            <div class="bed-cards-grid compact" id="mergedBedCards">
-                                <!-- 床位卡 -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 视图3: 床位卡一览 -->
-                <div class="bedmap-view" id="view-bed-cards">
-                    <div class="bed-cards-grid full" id="fullBedCards">
-                        <!-- 床位卡 -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- 视图切换指示器 -->
-            <div class="slider-indicators">
-                <span class="dot active"></span>
-                <span class="dot"></span>
-                <span class="dot"></span>
-            </div>
-        </section>
-
-        <!-- ==================== 页面2: 病区信息 ==================== -->
-        <section class="page" id="page-wardinfo">
-            <div class="wardinfo-layout">
-                <!-- 主内容 -->
-                <div class="wardinfo-main">
-                    <div class="wardinfo-overview">
-                        <div class="overview-card clock-card">
-                            <div class="big-clock" id="bigClock">08:30</div>
-                            <div class="clock-date" id="clockDate">2026年2月27日 星期五</div>
-                        </div>
-                        <div class="overview-card stats-card">
-                            <h3>病区概览</h3>
-                            <div class="stats-grid">
-                                <div class="stat-item"><span class="stat-num">42</span><span
-                                        class="stat-label">在院人数</span></div>
-                                <div class="stat-item"><span class="stat-num">3</span><span
-                                        class="stat-label">今日入院</span></div>
-                                <div class="stat-item"><span class="stat-num">2</span><span
-                                        class="stat-label">今日出院</span></div>
-                                <div class="stat-item"><span class="stat-num">5</span><span
-                                        class="stat-label">一级护理</span></div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- 新医嘱消息轮播 -->
-                    <div class="order-marquee-section">
-                        <div class="section-header">
-                            <h3><i class="ri-file-paper-2-line"></i> 新医嘱消息</h3>
-                            <span class="live-badge"><i class="ri-record-circle-fill"></i> 实时</span>
-                        </div>
-                        <div class="order-marquee" id="orderMarquee">
-                            <!-- 动态填充 -->
-                        </div>
-                    </div>
-
-                    <!-- 留言板 -->
-                    <div class="message-board-section">
-                        <div class="section-header">
-                            <h3><i class="ri-sticky-note-line"></i> 留言板</h3>
-                            <button class="btn-primary btn-sm" onclick="addMessage()">
-                                <i class="ri-add-line"></i> 新留言
-                            </button>
-                        </div>
-                        <div class="message-list" id="messageBoard">
-                            <!-- 动态填充 -->
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 侧边栏 -->
-                <div class="wardinfo-sidebar" id="wardinfoSidebar">
-                    <!-- 值班医生 -->
-                    <div class="sidebar-section collapsible" data-section="duty-doctor">
-                        <div class="sidebar-section-header" onclick="toggleSidebarSection(this)">
-                            <h4><i class="ri-stethoscope-line"></i> 值班医生</h4>
-                            <i class="ri-arrow-down-s-line toggle-icon"></i>
-                        </div>
-                        <div class="sidebar-section-body" id="dutyDoctors">
-                            <!-- 动态填充 -->
-                        </div>
-                    </div>
-
-                    <!-- 周计划 -->
-                    <div class="sidebar-section collapsible" data-section="week-plan">
-                        <div class="sidebar-section-header" onclick="toggleSidebarSection(this)">
-                            <h4><i class="ri-calendar-todo-line"></i> 周计划</h4>
-                            <i class="ri-arrow-down-s-line toggle-icon"></i>
-                        </div>
-                        <div class="sidebar-section-body" id="weekPlan">
-                            <!-- 动态填充 -->
-                        </div>
-                    </div>
-
-                    <!-- 通讯录 -->
-                    <div class="sidebar-section collapsible" data-section="contacts">
-                        <div class="sidebar-section-header" onclick="toggleSidebarSection(this)">
-                            <h4><i class="ri-contacts-book-line"></i> 通讯录</h4>
-                            <i class="ri-arrow-down-s-line toggle-icon"></i>
-                        </div>
-                        <div class="sidebar-section-body">
-                            <div class="contact-search">
-                                <input type="text" placeholder="搜索科室/部门..." id="contactSearch"
-                                    oninput="filterContacts()">
-                                <i class="ri-search-line"></i>
-                            </div>
-                            <div class="contact-list" id="contactList">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== 页面3: 护理任务 ==================== -->
-        <section class="page" id="page-nursingtask">
-            <div class="task-header">
-                <div class="task-filters">
-                    <div class="filter-group">
-                        <label>责任组：</label>
-                        <select id="teamFilter" onchange="filterTasks()">
-                            <option value="all">全部</option>
-                            <option value="A">A组</option>
-                            <option value="B">B组</option>
-                            <option value="C">C组</option>
-                        </select>
-                    </div>
-                    <div class="filter-group">
-                        <label>任务类型：</label>
-                        <select id="taskTypeFilter" onchange="filterTasks()">
-                            <option value="all">全部</option>
-                            <option value="vitals">体征测量</option>
-                            <option value="medication">给药</option>
-                            <option value="infusion">输液</option>
-                            <option value="care">护理操作</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="task-summary-bar" id="taskSummaryBar">
-                    <!-- 动态填充 -->
-                </div>
-            </div>
-            <div class="task-board" id="taskBoard">
+              </div>
+              <!-- 病区日志列表 -->
+              <div class="ward-log-list" id="wardLogList">
                 <!-- 动态填充 -->
+              </div>
             </div>
-        </section>
+          </div>
 
-        <!-- ==================== 页面4: 护理交班 ==================== -->
-        <section class="page" id="page-handover">
-            <div class="handover-container">
-                <!-- 班次选择 -->
-                <div class="shift-selector">
-                    <button class="shift-btn active" data-shift="day" onclick="switchShift('day')">
-                        <i class="ri-sun-line"></i> 白班 <span>08:00-16:00</span>
-                    </button>
-                    <button class="shift-btn" data-shift="evening" onclick="switchShift('evening')">
-                        <i class="ri-moon-line"></i> 小夜班 <span>16:00-00:00</span>
-                    </button>
-                    <button class="shift-btn" data-shift="night" onclick="switchShift('night')">
-                        <i class="ri-moon-foggy-line"></i> 大夜班 <span>00:00-08:00</span>
-                    </button>
+          <!-- 视图2: 病区日志合并床位卡 -->
+          <div class="bedmap-view" id="view-merged-bed">
+            <div class="merged-view-container">
+              <div class="merged-left">
+                <div class="mini-log-panel" id="miniLogPanel">
+                  <!-- 精简的日志面板 -->
                 </div>
-
-                <!-- 统计概览 -->
-                <div class="handover-stats" id="handoverStats">
-                    <!-- 动态填充 -->
+              </div>
+              <div class="merged-right">
+                <div class="bed-cards-grid compact" id="mergedBedCards">
+                  <!-- 床位卡 -->
                 </div>
-
-                <!-- 交班详情 -->
-                <div class="handover-details">
-                    <div class="section-header">
-                        <h3>交班详情</h3>
-                        <div class="handover-actions">
-                            <button class="btn-sm" onclick="openHandoverConfig()">
-                                <i class="ri-settings-4-line"></i> 自定义项目
-                            </button>
-                            <button class="btn-primary btn-sm" onclick="printHandover()">
-                                <i class="ri-printer-line"></i> 打印
-                            </button>
-                        </div>
-                    </div>
-                    <div class="handover-table-wrapper" id="handoverTable">
-                        <!-- 动态填充 -->
-                    </div>
-                </div>
+              </div>
             </div>
-        </section>
+          </div>
 
-        <!-- ==================== 页面5: 术检排程 ==================== -->
-        <section class="page" id="page-surgery">
-            <div class="surgery-container">
-                <!-- 手术区域 -->
-                <div class="surgery-section">
-                    <h3 class="section-title"><i class="ri-surgical-mask-line"></i> 手术排程</h3>
-                    <!-- 手术状态链路 -->
-                    <div class="status-pipeline surgery-pipeline">
-                        <div class="pipeline-step">预约</div>
-                        <div class="pipeline-arrow"><i class="ri-arrow-right-line"></i></div>
-                        <div class="pipeline-step">麻醉开始</div>
-                        <div class="pipeline-arrow"><i class="ri-arrow-right-line"></i></div>
-                        <div class="pipeline-step">正在手术</div>
-                        <div class="pipeline-arrow"><i class="ri-arrow-right-line"></i></div>
-                        <div class="pipeline-step">手术结束</div>
-                        <div class="pipeline-arrow"><i class="ri-arrow-right-line"></i></div>
-                        <div class="pipeline-step">麻醉结束</div>
-                        <div class="pipeline-arrow"><i class="ri-arrow-right-line"></i></div>
-                        <div class="pipeline-step">手术完成</div>
-                        <div class="pipeline-step cancel">手术取消</div>
-                    </div>
-                    <div class="surgery-blocks">
-                        <div class="status-block preparing">
-                            <div class="block-header">
-                                <span class="status-dot"></span>
-                                <h4>准备中</h4>
-                                <span class="count" id="surgeryPreparingCount">0</span>
-                            </div>
-                            <div class="card-list" id="surgeryPreparing">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                        <div class="status-block ongoing">
-                            <div class="block-header">
-                                <span class="status-dot"></span>
-                                <h4>进行中</h4>
-                                <span class="count" id="surgeryOngoingCount">0</span>
-                            </div>
-                            <div class="card-list" id="surgeryOngoing">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                        <div class="status-block completed">
-                            <div class="block-header">
-                                <span class="status-dot"></span>
-                                <h4>已结束</h4>
-                                <span class="count" id="surgeryCompletedCount">0</span>
-                            </div>
-                            <div class="card-list" id="surgeryCompleted">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- 检查区域 -->
-                <div class="exam-section">
-                    <h3 class="section-title"><i class="ri-stethoscope-line"></i> 检查排程</h3>
-                    <!-- 检查状态链路 -->
-                    <div class="status-pipeline exam-pipeline">
-                        <div class="pipeline-step">预约</div>
-                        <div class="pipeline-arrow"><i class="ri-arrow-right-line"></i></div>
-                        <div class="pipeline-step">检查完成</div>
-                        <div class="pipeline-step cancel">检查取消</div>
-                    </div>
-                    <div class="exam-blocks">
-                        <div class="status-block preparing">
-                            <div class="block-header">
-                                <span class="status-dot"></span>
-                                <h4>准备中</h4>
-                                <span class="count" id="examPreparingCount">0</span>
-                            </div>
-                            <div class="card-list" id="examPreparing">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                        <div class="status-block completed">
-                            <div class="block-header">
-                                <span class="status-dot"></span>
-                                <h4>已结束</h4>
-                                <span class="count" id="examCompletedCount">0</span>
-                            </div>
-                            <div class="card-list" id="examCompleted">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+          <!-- 视图3: 床位卡一览 -->
+          <div class="bedmap-view" id="view-bed-cards">
+            <div class="bed-cards-grid full" id="fullBedCards">
+              <!-- 床位卡 -->
             </div>
-        </section>
+          </div>
+        </div>
 
-        <!-- ==================== 页面6: 护理排班 ==================== -->
-        <section class="page" id="page-schedule">
-            <div class="schedule-container">
-                <div class="schedule-header">
-                    <div class="schedule-nav">
-                        <button class="btn-icon" onclick="prevWeek()"><i class="ri-arrow-left-s-line"></i></button>
-                        <h3 id="scheduleWeekTitle">2026年 第9周</h3>
-                        <button class="btn-icon" onclick="nextWeek()"><i class="ri-arrow-right-s-line"></i></button>
-                        <button class="btn-sm" onclick="goToCurrentWeek()">本周</button>
-                    </div>
-                    <div class="schedule-legend">
-                        <span class="legend-item"><span class="legend-dot day-shift"></span>白班</span>
-                        <span class="legend-item"><span class="legend-dot evening-shift"></span>小夜班</span>
-                        <span class="legend-item night-shift-text"><span
-                                class="legend-dot night-shift"></span>大夜班</span>
-                        <span class="legend-item"><span class="legend-dot rest"></span>休息</span>
-                    </div>
-                </div>
-                <div class="schedule-table-wrapper">
-                    <table class="schedule-table" id="scheduleTable">
-                        <!-- 动态填充 -->
-                    </table>
-                </div>
-            </div>
-        </section>
+        <!-- 视图切换指示器 -->
+        <div class="slider-indicators">
+          <span class="dot active"></span>
+          <span class="dot"></span>
+          <span class="dot"></span>
+        </div>
+      </section>
 
-        <!-- ==================== 页面7: 数据平台管理 ==================== -->
-        <section class="page" id="page-dataplatform">
-            <div class="dataplatform-container">
-                <h2 class="page-title">数据平台管理</h2>
-                <p class="page-desc">系统与各数据平台的集成状态与数据流转概览</p>
-                <div class="platform-grid" id="platformGrid">
-                    <!-- 动态填充 -->
+      <!-- ==================== 页面2: 病区信息 ==================== -->
+      <section class="page" id="page-wardinfo">
+        <div class="wardinfo-layout">
+          <!-- 主内容 -->
+          <div class="wardinfo-main">
+            <div class="wardinfo-overview">
+              <div class="overview-card clock-card">
+                <div class="big-clock" id="bigClock">08:30</div>
+                <div class="clock-date" id="clockDate">
+                  2026年2月27日 星期五
                 </div>
-                <div class="data-flow-section">
-                    <h3>数据流转示意</h3>
-                    <div class="data-flow-diagram" id="dataFlowDiagram">
-                        <!-- 动态填充 -->
-                    </div>
+              </div>
+              <div class="overview-card stats-card">
+                <h3>病区概览</h3>
+                <div class="stats-grid">
+                  <div class="stat-item">
+                    <span class="stat-num">42</span
+                    ><span class="stat-label">在院人数</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num">3</span
+                    ><span class="stat-label">今日入院</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num">2</span
+                    ><span class="stat-label">今日出院</span>
+                  </div>
+                  <div class="stat-item">
+                    <span class="stat-num">5</span
+                    ><span class="stat-label">一级护理</span>
+                  </div>
                 </div>
+              </div>
             </div>
-        </section>
 
-        <!-- ==================== 页面8: 后台设置 ==================== -->
-        <section class="page" id="page-backendsettings">
-            <div class="settings-container">
-                <h2 class="page-title">后台设置</h2>
-                <div class="settings-groups">
-                    <div class="settings-group">
-                        <h3>消息提醒设置</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <span class="setting-name">新医嘱提示</span>
-                                <span class="setting-desc">开启后将在有新医嘱时发出提示音</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="orderAlertSwitch" checked>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <span class="setting-name">医嘱浮动窗口</span>
-                                <span class="setting-desc">开启后新医嘱将以浮动窗口形式显示在屏幕上方</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="orderFloatSwitch" checked>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="settings-group">
-                        <h3>隐私安全设置</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <span class="setting-name">患者信息脱敏</span>
-                                <span class="setting-desc">开启后患者姓名将以星号部分替代显示</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="desensitizeSwitch">
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="settings-group">
-                        <h3>排程设置</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <span class="setting-name">手术信息优先</span>
-                                <span class="setting-desc">开启后术检排程中手术信息将优先显示于检查信息之上</span>
-                            </div>
-                            <label class="switch">
-                                <input type="checkbox" id="surgeryPrioritySwitch" checked>
-                                <span class="slider"></span>
-                            </label>
-                        </div>
-                    </div>
-                    <div class="settings-group">
-                        <h3>显示设置</h3>
-                        <div class="setting-item">
-                            <div class="setting-info">
-                                <span class="setting-name">系统显示模式</span>
-                                <span class="setting-desc">切换日间模式或夜间模式</span>
-                            </div>
-                            <div class="mode-selector">
-                                <button class="mode-btn active" data-mode="day" onclick="setDisplayMode('day')">
-                                    <i class="ri-sun-line"></i> 日间模式
-                                </button>
-                                <button class="mode-btn" data-mode="night" onclick="setDisplayMode('night')">
-                                    <i class="ri-moon-line"></i> 夜间模式
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- 新医嘱消息轮播 -->
+            <div class="order-marquee-section">
+              <div class="section-header">
+                <h3><i class="ri-file-paper-2-line"></i> 新医嘱消息</h3>
+                <span class="live-badge"
+                  ><i class="ri-record-circle-fill"></i> 实时</span
+                >
+              </div>
+              <div class="order-marquee" id="orderMarquee">
+                <!-- 动态填充 -->
+              </div>
             </div>
-        </section>
 
-        <!-- ==================== 页面9: 系统设置 ==================== -->
-        <section class="page" id="page-systemsettings">
-            <div class="system-settings-container">
-                <h2 class="page-title">系统设置</h2>
-                <div class="sys-settings-tabs">
-                    <button class="sys-tab active" data-systab="bedcard-config"
-                        onclick="switchSysTab('bedcard-config')">
-                        <i class="ri-layout-grid-line"></i> 床位卡配置
-                    </button>
-                    <button class="sys-tab" data-systab="log-item-config" onclick="switchSysTab('log-item-config')">
-                        <i class="ri-file-list-line"></i> 病区日志项目配置
-                    </button>
-                    <button class="sys-tab" data-systab="log-template-config"
-                        onclick="switchSysTab('log-template-config')">
-                        <i class="ri-file-copy-line"></i> 病区日志模板配置
-                    </button>
-                    <button class="sys-tab" data-systab="task-config" onclick="switchSysTab('task-config')">
-                        <i class="ri-task-line"></i> 护理任务配置
-                    </button>
-                </div>
-                <div class="sys-tab-content">
-                    <!-- 床位卡配置 -->
-                    <div class="sys-panel active" id="panel-bedcard-config">
-                        <div class="config-section">
-                            <h3>床位卡显示字段配置</h3>
-                            <p class="config-desc">拖拽排序，勾选启用需要在床位卡上显示的字段信息</p>
-                            <div class="config-list" id="bedcardConfigList">
-                                <!-- 动态填充 -->
-                            </div>
-                            <div class="config-actions">
-                                <button class="btn-primary" onclick="saveBedcardConfig()">
-                                    <i class="ri-save-line"></i> 保存配置
-                                </button>
-                                <button class="btn-secondary" onclick="resetBedcardConfig()">
-                                    <i class="ri-refresh-line"></i> 恢复默认
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 病区日志项目配置 -->
-                    <div class="sys-panel" id="panel-log-item-config">
-                        <div class="config-section">
-                            <h3>病区日志项目管理</h3>
-                            <p class="config-desc">配置各病区个性化的日志关注项目</p>
-                            <div class="config-toolbar">
-                                <button class="btn-primary btn-sm" onclick="addLogItem()">
-                                    <i class="ri-add-line"></i> 新增项目
-                                </button>
-                                <input type="text" placeholder="搜索项目..." class="config-search">
-                            </div>
-                            <div class="config-table" id="logItemTable">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 病区日志模板配置 -->
-                    <div class="sys-panel" id="panel-log-template-config">
-                        <div class="config-section">
-                            <h3>病区日志模板管理</h3>
-                            <p class="config-desc">创建和管理病区日志的展示模板</p>
-                            <div class="template-grid" id="templateGrid">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                    </div>
-                    <!-- 护理任务配置 -->
-                    <div class="sys-panel" id="panel-task-config">
-                        <div class="config-section">
-                            <h3>护理任务配置</h3>
-                            <p class="config-desc">配置护理任务的类型、频次和相关规则</p>
-                            <div class="task-config-grid" id="taskConfigGrid">
-                                <!-- 动态填充 -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- 留言板 -->
+            <div class="message-board-section">
+              <div class="section-header">
+                <h3><i class="ri-sticky-note-line"></i> 留言板</h3>
+                <button class="btn-primary btn-sm" onclick="addMessage()">
+                  <i class="ri-add-line"></i> 新留言
+                </button>
+              </div>
+              <div class="message-list" id="messageBoard">
+                <!-- 动态填充 -->
+              </div>
             </div>
-        </section>
+          </div>
+
+          <!-- 侧边栏 -->
+          <div class="wardinfo-sidebar" id="wardinfoSidebar">
+            <!-- 值班医生 -->
+            <div class="sidebar-section collapsible" data-section="duty-doctor">
+              <div
+                class="sidebar-section-header"
+                onclick="toggleSidebarSection(this)"
+              >
+                <h4><i class="ri-stethoscope-line"></i> 值班医生</h4>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
+              </div>
+              <div class="sidebar-section-body" id="dutyDoctors">
+                <!-- 动态填充 -->
+              </div>
+            </div>
+
+            <!-- 周计划 -->
+            <div class="sidebar-section collapsible" data-section="week-plan">
+              <div
+                class="sidebar-section-header"
+                onclick="toggleSidebarSection(this)"
+              >
+                <h4><i class="ri-calendar-todo-line"></i> 周计划</h4>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
+              </div>
+              <div class="sidebar-section-body" id="weekPlan">
+                <!-- 动态填充 -->
+              </div>
+            </div>
+
+            <!-- 通讯录 -->
+            <div class="sidebar-section collapsible" data-section="contacts">
+              <div
+                class="sidebar-section-header"
+                onclick="toggleSidebarSection(this)"
+              >
+                <h4><i class="ri-contacts-book-line"></i> 通讯录</h4>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
+              </div>
+              <div class="sidebar-section-body">
+                <div class="contact-search">
+                  <input
+                    type="text"
+                    placeholder="搜索科室/部门..."
+                    id="contactSearch"
+                    oninput="filterContacts()"
+                  />
+                  <i class="ri-search-line"></i>
+                </div>
+                <div class="contact-list" id="contactList">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 页面3: 护理任务 ==================== -->
+      <section class="page" id="page-nursingtask">
+        <div class="task-header">
+          <div class="task-filters">
+            <div class="filter-group">
+              <label>责任组：</label>
+              <select id="teamFilter" onchange="filterTasks()">
+                <option value="all">全部</option>
+                <option value="A">A组</option>
+                <option value="B">B组</option>
+                <option value="C">C组</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>任务类型：</label>
+              <select id="taskTypeFilter" onchange="filterTasks()">
+                <option value="all">全部</option>
+                <option value="vitals">体征测量</option>
+                <option value="medication">给药</option>
+                <option value="infusion">输液</option>
+                <option value="care">护理操作</option>
+              </select>
+            </div>
+          </div>
+          <div class="task-summary-bar" id="taskSummaryBar">
+            <!-- 动态填充 -->
+          </div>
+        </div>
+        <div class="task-board" id="taskBoard">
+          <!-- 动态填充 -->
+        </div>
+      </section>
+
+      <!-- ==================== 页面4: 护理交班 ==================== -->
+      <section class="page" id="page-handover">
+        <div class="handover-container">
+          <!-- 班次选择 -->
+          <div class="shift-selector">
+            <button
+              class="shift-btn active"
+              data-shift="day"
+              onclick="switchShift('day')"
+            >
+              <i class="ri-sun-line"></i> 白班 <span>08:00-16:00</span>
+            </button>
+            <button
+              class="shift-btn"
+              data-shift="evening"
+              onclick="switchShift('evening')"
+            >
+              <i class="ri-moon-line"></i> 小夜班 <span>16:00-00:00</span>
+            </button>
+            <button
+              class="shift-btn"
+              data-shift="night"
+              onclick="switchShift('night')"
+            >
+              <i class="ri-moon-foggy-line"></i> 大夜班 <span>00:00-08:00</span>
+            </button>
+          </div>
+
+          <!-- 统计概览 -->
+          <div class="handover-stats" id="handoverStats">
+            <!-- 动态填充 -->
+          </div>
+
+          <!-- 交班详情 -->
+          <div class="handover-details">
+            <div class="section-header">
+              <h3>交班详情</h3>
+              <div class="handover-actions">
+                <button class="btn-sm" onclick="openHandoverConfig()">
+                  <i class="ri-settings-4-line"></i> 自定义项目
+                </button>
+                <button class="btn-primary btn-sm" onclick="printHandover()">
+                  <i class="ri-printer-line"></i> 打印
+                </button>
+              </div>
+            </div>
+            <div class="handover-table-wrapper" id="handoverTable">
+              <!-- 动态填充 -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 页面5: 术检排程 ==================== -->
+      <section class="page" id="page-surgery">
+        <div class="surgery-container">
+          <!-- 手术区域 -->
+          <div class="surgery-section">
+            <h3 class="section-title">
+              <i class="ri-surgical-mask-line"></i> 手术排程
+            </h3>
+            <!-- 手术状态链路 -->
+            <div class="status-pipeline surgery-pipeline">
+              <div class="pipeline-step">预约</div>
+              <div class="pipeline-arrow">
+                <i class="ri-arrow-right-line"></i>
+              </div>
+              <div class="pipeline-step">麻醉开始</div>
+              <div class="pipeline-arrow">
+                <i class="ri-arrow-right-line"></i>
+              </div>
+              <div class="pipeline-step">正在手术</div>
+              <div class="pipeline-arrow">
+                <i class="ri-arrow-right-line"></i>
+              </div>
+              <div class="pipeline-step">手术结束</div>
+              <div class="pipeline-arrow">
+                <i class="ri-arrow-right-line"></i>
+              </div>
+              <div class="pipeline-step">麻醉结束</div>
+              <div class="pipeline-arrow">
+                <i class="ri-arrow-right-line"></i>
+              </div>
+              <div class="pipeline-step">手术完成</div>
+              <div class="pipeline-step cancel">手术取消</div>
+            </div>
+            <div class="surgery-blocks">
+              <div class="status-block preparing">
+                <div class="block-header">
+                  <span class="status-dot"></span>
+                  <h4>准备中</h4>
+                  <span class="count" id="surgeryPreparingCount">0</span>
+                </div>
+                <div class="card-list" id="surgeryPreparing">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+              <div class="status-block ongoing">
+                <div class="block-header">
+                  <span class="status-dot"></span>
+                  <h4>进行中</h4>
+                  <span class="count" id="surgeryOngoingCount">0</span>
+                </div>
+                <div class="card-list" id="surgeryOngoing">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+              <div class="status-block completed">
+                <div class="block-header">
+                  <span class="status-dot"></span>
+                  <h4>已结束</h4>
+                  <span class="count" id="surgeryCompletedCount">0</span>
+                </div>
+                <div class="card-list" id="surgeryCompleted">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 检查区域 -->
+          <div class="exam-section">
+            <h3 class="section-title">
+              <i class="ri-stethoscope-line"></i> 检查排程
+            </h3>
+            <!-- 检查状态链路 -->
+            <div class="status-pipeline exam-pipeline">
+              <div class="pipeline-step">预约</div>
+              <div class="pipeline-arrow">
+                <i class="ri-arrow-right-line"></i>
+              </div>
+              <div class="pipeline-step">检查完成</div>
+              <div class="pipeline-step cancel">检查取消</div>
+            </div>
+            <div class="exam-blocks">
+              <div class="status-block preparing">
+                <div class="block-header">
+                  <span class="status-dot"></span>
+                  <h4>准备中</h4>
+                  <span class="count" id="examPreparingCount">0</span>
+                </div>
+                <div class="card-list" id="examPreparing">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+              <div class="status-block completed">
+                <div class="block-header">
+                  <span class="status-dot"></span>
+                  <h4>已结束</h4>
+                  <span class="count" id="examCompletedCount">0</span>
+                </div>
+                <div class="card-list" id="examCompleted">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 页面6: 护理排班 ==================== -->
+      <section class="page" id="page-schedule">
+        <div class="schedule-container">
+          <div class="schedule-header">
+            <div class="schedule-nav">
+              <button class="btn-icon" onclick="prevWeek()">
+                <i class="ri-arrow-left-s-line"></i>
+              </button>
+              <h3 id="scheduleWeekTitle">2026年 第9周</h3>
+              <button class="btn-icon" onclick="nextWeek()">
+                <i class="ri-arrow-right-s-line"></i>
+              </button>
+              <button class="btn-sm" onclick="goToCurrentWeek()">本周</button>
+            </div>
+            <div class="schedule-legend">
+              <span class="legend-item"
+                ><span class="legend-dot day-shift"></span>白班</span
+              >
+              <span class="legend-item"
+                ><span class="legend-dot evening-shift"></span>小夜班</span
+              >
+              <span class="legend-item night-shift-text"
+                ><span class="legend-dot night-shift"></span>大夜班</span
+              >
+              <span class="legend-item"
+                ><span class="legend-dot rest"></span>休息</span
+              >
+            </div>
+          </div>
+          <div class="schedule-table-wrapper">
+            <table class="schedule-table" id="scheduleTable">
+              <!-- 动态填充 -->
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 页面7: 数据平台管理 ==================== -->
+      <section class="page" id="page-dataplatform">
+        <div class="dataplatform-container">
+          <h2 class="page-title">数据平台管理</h2>
+          <p class="page-desc">系统与各数据平台的集成状态与数据流转概览</p>
+          <div class="platform-grid" id="platformGrid">
+            <!-- 动态填充 -->
+          </div>
+          <div class="data-flow-section">
+            <h3>数据流转示意</h3>
+            <div class="data-flow-diagram" id="dataFlowDiagram">
+              <!-- 动态填充 -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 页面8: 后台设置 ==================== -->
+      <section class="page" id="page-backendsettings">
+        <div class="settings-container">
+          <h2 class="page-title">后台设置</h2>
+          <div class="settings-groups">
+            <div class="settings-group">
+              <h3>消息提醒设置</h3>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">新医嘱提示</span>
+                  <span class="setting-desc"
+                    >开启后将在有新医嘱时发出提示音</span
+                  >
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="orderAlertSwitch" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">医嘱浮动窗口</span>
+                  <span class="setting-desc"
+                    >开启后新医嘱将以浮动窗口形式显示在屏幕上方</span
+                  >
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="orderFloatSwitch" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="settings-group">
+              <h3>隐私安全设置</h3>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">患者信息脱敏</span>
+                  <span class="setting-desc"
+                    >开启后患者姓名将以星号部分替代显示</span
+                  >
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="desensitizeSwitch" />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="settings-group">
+              <h3>排程设置</h3>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">手术信息优先</span>
+                  <span class="setting-desc"
+                    >开启后术检排程中手术信息将优先显示于检查信息之上</span
+                  >
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="surgeryPrioritySwitch" checked />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+            <div class="settings-group">
+              <h3>显示设置</h3>
+              <div class="setting-item">
+                <div class="setting-info">
+                  <span class="setting-name">系统显示模式</span>
+                  <span class="setting-desc">切换日间模式或夜间模式</span>
+                </div>
+                <div class="mode-selector">
+                  <button
+                    class="mode-btn active"
+                    data-mode="day"
+                    onclick="setDisplayMode('day')"
+                  >
+                    <i class="ri-sun-line"></i> 日间模式
+                  </button>
+                  <button
+                    class="mode-btn"
+                    data-mode="night"
+                    onclick="setDisplayMode('night')"
+                  >
+                    <i class="ri-moon-line"></i> 夜间模式
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 页面10: 呼叫监控 ==================== -->
+      <section class="page" id="page-callmonitor">
+        <div class="callmonitor-container">
+          <!-- 实时呼叫预警面板 -->
+          <div class="call-alert-panel">
+            <div class="panel-header alert-panel-header">
+              <h3><i class="ri-phone-line"></i> 实时呼叫预警</h3>
+              <span class="live-badge call-live"
+                ><i class="ri-record-circle-fill"></i> 实时监控中</span
+              >
+            </div>
+            <div class="active-calls-grid" id="activeCallsGrid"></div>
+          </div>
+
+          <div class="call-monitor-layout">
+            <div class="call-stats-section">
+              <h3
+                class="section-title"
+                style="
+                  display: flex;
+                  justify-content: space-between;
+                  align-items: center;
+                "
+              >
+                <span><i class="ri-dashboard-line"></i> 呼叫统计概览</span>
+                <button
+                  class="btn-primary"
+                  style="padding: 6px 12px; font-size: 12px"
+                  onclick="triggerTestCall()"
+                >
+                  <i class="ri-add-line"></i> 模拟新呼叫
+                </button>
+              </h3>
+              <div class="call-stats-grid" id="callStatsGrid"></div>
+
+              <h3 class="section-title" style="margin-top: 20px">
+                <i class="ri-pie-chart-line"></i> 呼叫原因分类
+              </h3>
+              <div class="call-categories-grid" id="callCategoriesGrid"></div>
+            </div>
+
+            <div class="call-history-section">
+              <div class="section-header">
+                <h3><i class="ri-history-line"></i> 呼叫处理记录</h3>
+                <div class="call-filters">
+                  <select id="callStatusFilter" onchange="filterCallHistory()">
+                    <option value="all">全部状态</option>
+                    <option value="completed">已处理</option>
+                    <option value="processing">处理中</option>
+                    <option value="timeout">超时</option>
+                  </select>
+                  <select
+                    id="callCategoryFilter"
+                    onchange="filterCallHistory()"
+                  >
+                    <option value="all">全部类型</option>
+                  </select>
+                </div>
+              </div>
+              <div class="call-history-table" id="callHistoryTable"></div>
+            </div>
+          </div>
+
+          <div class="nurse-status-section">
+            <h3 class="section-title">
+              <i class="ri-user-follow-line"></i> 护士接单状态追踪
+            </h3>
+            <div class="nurse-status-grid" id="nurseStatusGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 页面9: 系统设置 ==================== -->
+      <section class="page" id="page-systemsettings">
+        <div class="system-settings-container">
+          <h2 class="page-title">系统设置</h2>
+          <div class="sys-settings-tabs">
+            <button
+              class="sys-tab active"
+              data-systab="bedcard-config"
+              onclick="switchSysTab('bedcard-config')"
+            >
+              <i class="ri-layout-grid-line"></i> 床位卡配置
+            </button>
+            <button
+              class="sys-tab"
+              data-systab="log-item-config"
+              onclick="switchSysTab('log-item-config')"
+            >
+              <i class="ri-file-list-line"></i> 病区日志项目配置
+            </button>
+            <button
+              class="sys-tab"
+              data-systab="log-template-config"
+              onclick="switchSysTab('log-template-config')"
+            >
+              <i class="ri-file-copy-line"></i> 病区日志模板配置
+            </button>
+            <button
+              class="sys-tab"
+              data-systab="task-config"
+              onclick="switchSysTab('task-config')"
+            >
+              <i class="ri-task-line"></i> 护理任务配置
+            </button>
+          </div>
+          <div class="sys-tab-content">
+            <!-- 床位卡配置 -->
+            <div class="sys-panel active" id="panel-bedcard-config">
+              <div class="config-section">
+                <h3>床位卡显示字段配置</h3>
+                <p class="config-desc">
+                  拖拽排序，勾选启用需要在床位卡上显示的字段信息
+                </p>
+                <div class="config-list" id="bedcardConfigList">
+                  <!-- 动态填充 -->
+                </div>
+                <div class="config-actions">
+                  <button class="btn-primary" onclick="saveBedcardConfig()">
+                    <i class="ri-save-line"></i> 保存配置
+                  </button>
+                  <button class="btn-secondary" onclick="resetBedcardConfig()">
+                    <i class="ri-refresh-line"></i> 恢复默认
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- 病区日志项目配置 -->
+            <div class="sys-panel" id="panel-log-item-config">
+              <div class="config-section">
+                <h3>病区日志项目管理</h3>
+                <p class="config-desc">配置各病区个性化的日志关注项目</p>
+                <div class="config-toolbar">
+                  <button class="btn-primary btn-sm" onclick="addLogItem()">
+                    <i class="ri-add-line"></i> 新增项目
+                  </button>
+                  <input
+                    type="text"
+                    placeholder="搜索项目..."
+                    class="config-search"
+                  />
+                </div>
+                <div class="config-table" id="logItemTable">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+            </div>
+            <!-- 病区日志模板配置 -->
+            <div class="sys-panel" id="panel-log-template-config">
+              <div class="config-section">
+                <h3>病区日志模板管理</h3>
+                <p class="config-desc">创建和管理病区日志的展示模板</p>
+                <div class="template-grid" id="templateGrid">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+            </div>
+            <!-- 护理任务配置 -->
+            <div class="sys-panel" id="panel-task-config">
+              <div class="config-section">
+                <h3>护理任务配置</h3>
+                <p class="config-desc">配置护理任务的类型、频次和相关规则</p>
+                <div class="task-config-grid" id="taskConfigGrid">
+                  <!-- 动态填充 -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- 全屏遮罩（用于任务全屏） -->
     <div class="fullscreen-overlay" id="fullscreenOverlay">
-        <div class="fullscreen-header">
-            <h3 id="fullscreenTitle"></h3>
-            <button class="btn-icon" onclick="closeFullscreenPanel()"><i class="ri-close-line"></i></button>
-        </div>
-        <div class="fullscreen-body" id="fullscreenBody"></div>
+      <div class="fullscreen-header">
+        <h3 id="fullscreenTitle"></h3>
+        <button class="btn-icon" onclick="closeFullscreenPanel()">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="fullscreen-body" id="fullscreenBody"></div>
     </div>
 
     <!-- 配置弹窗 -->
     <div class="modal-overlay" id="modalOverlay">
-        <div class="modal" id="modalDialog">
-            <div class="modal-header">
-                <h3 id="modalTitle"></h3>
-                <button class="btn-icon" onclick="closeModal()"><i class="ri-close-line"></i></button>
-            </div>
-            <div class="modal-body" id="modalBody"></div>
-            <div class="modal-footer" id="modalFooter"></div>
+      <div class="modal" id="modalDialog">
+        <div class="modal-header">
+          <h3 id="modalTitle"></h3>
+          <button class="btn-icon" onclick="closeModal()">
+            <i class="ri-close-line"></i>
+          </button>
         </div>
+        <div class="modal-body" id="modalBody"></div>
+        <div class="modal-footer" id="modalFooter"></div>
+      </div>
     </div>
 
     <!-- 医嘱浮动窗口 -->
-    <div class="order-float-window" id="orderFloatWindow" style="display:none;">
-        <div class="float-header">
-            <span><i class="ri-file-paper-2-line"></i> 新医嘱提醒</span>
-            <button class="btn-icon" onclick="closeOrderFloat()"><i class="ri-close-line"></i></button>
+    <div class="order-float-window" id="orderFloatWindow" style="display: none">
+      <div class="float-header">
+        <span><i class="ri-file-paper-2-line"></i> 新医嘱提醒</span>
+        <button class="btn-icon" onclick="closeOrderFloat()">
+          <i class="ri-close-line"></i>
+        </button>
+      </div>
+      <div class="float-body" id="orderFloatBody"></div>
+    </div>
+
+    <!-- 呼叫预警浮动条 -->
+    <div class="call-alert-bar" id="callAlertBar" style="display: none">
+      <div class="call-alert-content">
+        <div class="call-alert-icon"><i class="ri-phone-line"></i></div>
+        <div class="call-alert-info">
+          <div class="call-alert-title">紧急呼叫</div>
+          <div class="call-alert-details" id="callAlertDetails"></div>
         </div>
-        <div class="float-body" id="orderFloatBody"></div>
+        <div class="call-alert-countdown" id="callAlertCountdown">00:00</div>
+        <div class="call-alert-actions">
+          <button class="btn-sm btn-white" onclick="acceptCall()">
+            <i class="ri-check-line"></i> 接单处理
+          </button>
+        </div>
+      </div>
     </div>
 
     <script src="data.js"></script>
     <script src="app.js"></script>
-</body>
-
+  </body>
 </html>
