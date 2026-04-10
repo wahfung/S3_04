@@ -2362,3 +2362,655 @@ textarea {
         grid-template-columns: repeat(4, 1fr);
     }
 }
+
+/* ========== Call Monitor ========== */
+.callmonitor-container {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.call-alert-panel {
+    background: linear-gradient(135deg, #fef2f2, #fff1f2);
+    border: 1px solid #fecaca;
+    border-radius: var(--radius-lg);
+    padding: 16px;
+    box-shadow: var(--shadow-sm);
+}
+
+.alert-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+}
+
+.alert-panel-header h3 {
+    color: var(--danger);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.call-live {
+    background: #fef2f2;
+    color: var(--danger);
+    padding: 3px 8px;
+    border-radius: 10px;
+}
+
+.active-calls-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 12px;
+}
+
+.active-call-card {
+    background: #fff;
+    border-radius: var(--radius);
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    border-left: 4px solid var(--primary);
+    animation: callPulse 2s infinite;
+}
+
+.active-call-card.call-urgent {
+    border-left-color: var(--danger);
+    animation: urgentPulse 0.5s infinite;
+}
+
+.active-call-card.call-high {
+    border-left-color: var(--danger);
+}
+
+.active-call-card.call-medium {
+    border-left-color: var(--warning);
+}
+
+.active-call-card.call-low {
+    border-left-color: var(--success);
+}
+
+@keyframes callPulse {
+    0%, 100% { box-shadow: var(--shadow-sm); }
+    50% { box-shadow: 0 0 0 4px rgba(220, 38, 38, 0.1); }
+}
+
+@keyframes urgentPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(220, 38, 38, 0); }
+}
+
+.acc-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.acc-bed {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.acc-bed .bed-no {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--danger);
+}
+
+.acc-bed .patient-name {
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.call-priority {
+    font-size: .72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.call-priority.call-urgent {
+    background: #fef2f2;
+    color: var(--danger);
+    animation: urgentPulse 0.5s infinite;
+}
+
+.call-priority.call-high {
+    background: #fef2f2;
+    color: var(--danger);
+}
+
+.call-priority.call-medium {
+    background: #fef9ee;
+    color: var(--warning);
+}
+
+.call-priority.call-low {
+    background: #ecfdf5;
+    color: var(--success);
+}
+
+.acc-body {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 12px;
+}
+
+.acc-category {
+    font-size: .8rem;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.acc-desc {
+    font-size: .85rem;
+    font-weight: 500;
+}
+
+.acc-time {
+    font-size: .8rem;
+    color: var(--text-secondary);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.acc-time .countdown {
+    font-weight: 700;
+    font-family: monospace;
+    font-size: 1rem;
+}
+
+.acc-time .countdown.warning {
+    color: var(--warning);
+}
+
+.acc-time .countdown.timeout {
+    color: var(--danger);
+    animation: urgentPulse 0.5s infinite;
+}
+
+.acc-nurse {
+    font-size: .8rem;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 10px;
+    background: var(--primary-bg);
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+}
+
+.acc-footer {
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+}
+
+.call-monitor-layout {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 16px;
+}
+
+.call-stats-section {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 14px;
+}
+
+.call-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.call-stat-card {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.call-stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+.cs-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 8px;
+    font-size: 1rem;
+}
+
+.cs-icon.primary {
+    background: var(--primary-bg);
+    color: var(--primary);
+}
+
+.cs-icon.warning {
+    background: #fef9ee;
+    color: var(--warning);
+}
+
+.cs-icon.info {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.cs-icon.success {
+    background: #ecfdf5;
+    color: var(--success);
+}
+
+.cs-icon.danger {
+    background: #fef2f2;
+    color: var(--danger);
+}
+
+.cs-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.cs-label {
+    font-size: .72rem;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.call-categories-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.category-card {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+}
+
+.category-card:hover {
+    transform: translateX(4px);
+}
+
+.cc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.cc-info {
+    flex: 1;
+}
+
+.cc-name {
+    font-size: .85rem;
+    font-weight: 600;
+}
+
+.cc-count {
+    font-size: .75rem;
+    color: var(--text-secondary);
+}
+
+.call-history-section {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 14px;
+}
+
+.call-filters {
+    display: flex;
+    gap: 8px;
+}
+
+.call-filters select {
+    padding: 6px 10px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    outline: none;
+    font-size: .8rem;
+}
+
+.call-history-table {
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
+.call-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .8rem;
+}
+
+.call-table th {
+    background: var(--primary-bg);
+    color: var(--primary);
+    font-weight: 600;
+    padding: 10px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.call-table td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.call-table tr:hover td {
+    background: var(--primary-bg);
+}
+
+.text-success {
+    color: var(--success);
+    font-weight: 600;
+}
+
+.text-warning {
+    color: var(--warning);
+    font-weight: 600;
+}
+
+.text-danger {
+    color: var(--danger);
+    font-weight: 600;
+}
+
+.nurse-status-section {
+    background: var(--bg-card);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 14px;
+}
+
+.nurse-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 12px;
+}
+
+.nurse-status-card {
+    background: var(--bg);
+    border-radius: var(--radius);
+    padding: 14px;
+    transition: var(--transition);
+    border: 2px solid transparent;
+}
+
+.nurse-status-card:hover {
+    border-color: var(--primary);
+    transform: translateY(-2px);
+}
+
+.nsc-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.nurse-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--primary);
+    position: relative;
+}
+
+.nurse-status-dot {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 2px solid var(--bg);
+}
+
+.nurse-status-dot.status-available {
+    background: var(--success);
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3);
+}
+
+.nurse-status-dot.status-busy {
+    background: var(--warning);
+    box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.3);
+}
+
+.nurse-status-dot.status-break {
+    background: var(--text-muted);
+}
+
+.nurse-info {
+    flex: 1;
+}
+
+.nurse-name {
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+.nurse-level {
+    font-size: .75rem;
+    color: var(--text-secondary);
+}
+
+.nurse-status-tag {
+    font-size: .72rem;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.nurse-status-tag.status-available {
+    background: #ecfdf5;
+    color: var(--success);
+}
+
+.nurse-status-tag.status-busy {
+    background: #fef9ee;
+    color: var(--warning);
+}
+
+.nurse-status-tag.status-break {
+    background: var(--border-light);
+    color: var(--text-muted);
+}
+
+.nsc-current-call {
+    padding: 8px 10px;
+    background: #fef9ee;
+    border-radius: var(--radius-sm);
+    font-size: .8rem;
+    color: #92400e;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.nsc-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border-light);
+}
+
+.nsc-stat {
+    text-align: center;
+}
+
+.nsc-stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.nsc-stat-label {
+    font-size: .72rem;
+    color: var(--text-secondary);
+}
+
+/* Call Alert Bar */
+.call-alert-bar {
+    position: fixed;
+    top: var(--header-h);
+    left: 0;
+    right: 0;
+    z-index: 160;
+    background: linear-gradient(90deg, #dc2626, #ef4444);
+    color: #fff;
+    padding: 12px 20px;
+    box-shadow: var(--shadow-lg);
+    display: none;
+    animation: alertSlideDown 0.3s;
+}
+
+@keyframes alertSlideDown {
+    from {
+        transform: translateY(-100%);
+    }
+    to {
+        transform: none;
+    }
+}
+
+.call-alert-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.call-alert-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    animation: urgentPulse 0.5s infinite;
+}
+
+.call-alert-info {
+    flex: 1;
+}
+
+.call-alert-title {
+    font-weight: 700;
+    font-size: .95rem;
+}
+
+.call-alert-details {
+    font-size: .85rem;
+    opacity: 0.9;
+}
+
+.call-alert-countdown {
+    font-size: 1.5rem;
+    font-weight: 700;
+    font-family: monospace;
+    min-width: 70px;
+    text-align: center;
+}
+
+.call-alert-actions .btn-white {
+    background: #fff;
+    color: var(--danger);
+    border: none;
+    font-weight: 600;
+}
+
+.btn-success {
+    background: var(--success);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: .85rem;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.btn-success:hover {
+    background: #059669;
+}
+
+@media (max-width: 1024px) {
+    .call-monitor-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .call-stats-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .call-categories-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .call-stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .call-categories-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nurse-status-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .active-calls-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .call-alert-content {
+        gap: 8px;
+    }
+
+    .call-alert-details {
+        display: none;
+    }
+}

@@ -223,3 +223,76 @@ const MOCK_TASK_CONFIGS = [
     { name: '翻身护理', type: '护理操作', freq: 'q2h', rule: '长期卧床、压疮高风险患者' },
     { name: '管路护理', type: '护理操作', freq: 'qd', rule: '留置管路患者' },
 ];
+
+const CALL_CATEGORIES = [
+    { id: 1, name: '液体需求', color: '#3b82f6', icon: 'ri-drop-line' },
+    { id: 2, name: '疼痛不适', color: '#ef4444', icon: 'ri-heart-pulse-line' },
+    { id: 3, name: '生活护理', color: '#10b981', icon: 'ri-hand-heart-line' },
+    { id: 4, name: '设备问题', color: '#f59e0b', icon: 'ri-gadget-line' },
+    { id: 5, name: '紧急呼救', color: '#dc2626', icon: 'ri-alarm-warning-line' },
+    { id: 6, name: '其他咨询', color: '#8b5cf6', icon: 'ri-question-line' },
+];
+
+const ACTIVE_CALLS = [
+    {
+        id: 1,
+        bed: '01',
+        patient: '王建国',
+        category: '疼痛不适',
+        priority: 'high',
+        callTime: new Date(Date.now() - 45000),
+        status: 'waiting',
+        assignedNurse: null,
+        description: '术后切口疼痛难忍'
+    },
+    {
+        id: 2,
+        bed: '04',
+        patient: '刘淑珍',
+        category: '液体需求',
+        priority: 'medium',
+        callTime: new Date(Date.now() - 120000),
+        status: 'processing',
+        assignedNurse: '张丽',
+        acceptTime: new Date(Date.now() - 60000),
+        description: '输液快结束需要换液'
+    },
+    {
+        id: 3,
+        bed: '10',
+        patient: '吴强',
+        category: '紧急呼救',
+        priority: 'urgent',
+        callTime: new Date(Date.now() - 15000),
+        status: 'waiting',
+        assignedNurse: null,
+        description: '胸闷气短呼吸困难'
+    },
+];
+
+const CALL_HISTORY = [
+    { id: 101, bed: '02', patient: '张秀英', category: '生活护理', priority: 'medium', callTime: new Date(Date.now() - 3600000), acceptTime: new Date(Date.now() - 3580000), completeTime: new Date(Date.now() - 3540000), responseTime: 20, handleTime: 40, nurse: '王芳', status: 'completed', description: '需要协助翻身' },
+    { id: 102, bed: '05', patient: '陈国平', category: '液体需求', priority: 'medium', callTime: new Date(Date.now() - 7200000), acceptTime: new Date(Date.now() - 7185000), completeTime: new Date(Date.now() - 7150000), responseTime: 15, handleTime: 35, nurse: '张丽', status: 'completed', description: '输液完毕拔针' },
+    { id: 103, bed: '07', patient: '孙伟明', category: '设备问题', priority: 'low', callTime: new Date(Date.now() - 10800000), acceptTime: new Date(Date.now() - 10770000), completeTime: new Date(Date.now() - 10710000), responseTime: 30, handleTime: 60, nurse: '刘婷', status: 'completed', description: '监护仪导联脱落' },
+    { id: 104, bed: '09', patient: '周丽华', category: '疼痛不适', priority: 'high', callTime: new Date(Date.now() - 14400000), acceptTime: new Date(Date.now() - 14385000), completeTime: new Date(Date.now() - 14340000), responseTime: 15, handleTime: 45, nurse: '王芳', status: 'completed', description: '心前区不适' },
+    { id: 105, bed: '15', patient: '杨志刚', category: '紧急呼救', priority: 'urgent', callTime: new Date(Date.now() - 18000000), acceptTime: new Date(Date.now() - 17995000), completeTime: new Date(Date.now() - 17940000), responseTime: 5, handleTime: 55, nurse: '张丽', status: 'completed', description: '输液反应寒战高热' },
+    { id: 106, bed: '12', patient: '郑海涛', category: '其他咨询', priority: 'low', callTime: new Date(Date.now() - 21600000), acceptTime: new Date(Date.now() - 21570000), completeTime: new Date(Date.now() - 21550000), responseTime: 30, handleTime: 20, nurse: '赵萍', status: 'completed', description: '询问检查时间' },
+];
+
+const NURSE_CALL_STATUS = [
+    { name: '张丽', level: 'N3', status: 'busy', currentCall: '04床 刘淑珍', callsHandled: 12, avgResponseTime: 18 },
+    { name: '王芳', level: 'N2', status: 'available', currentCall: null, callsHandled: 10, avgResponseTime: 22 },
+    { name: '刘婷', level: 'N3', status: 'available', currentCall: null, callsHandled: 8, avgResponseTime: 25 },
+    { name: '赵萍', level: 'N1', status: 'break', currentCall: null, callsHandled: 5, avgResponseTime: 35 },
+    { name: '孙悦', level: 'N2', status: 'busy', currentCall: null, callsHandled: 9, avgResponseTime: 20 },
+];
+
+const CALL_STATS = {
+    today: 47,
+    waiting: 2,
+    processing: 1,
+    completed: 44,
+    avgResponseTime: 22,
+    avgHandleTime: 42,
+    timeoutCount: 2,
+};
