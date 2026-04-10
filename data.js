@@ -223,3 +223,138 @@ const MOCK_TASK_CONFIGS = [
     { name: '翻身护理', type: '护理操作', freq: 'q2h', rule: '长期卧床、压疮高风险患者' },
     { name: '管路护理', type: '护理操作', freq: 'qd', rule: '留置管路患者' },
 ];
+
+// 呼叫器原因分类
+const CALL_REASONS = [
+    { id: 'emergency', name: '紧急呼叫', icon: 'ri-alarm-warning-line', color: '#ef4444', priority: 1 },
+    { id: 'pain', name: '疼痛不适', icon: 'ri-heart-pulse-line', color: '#f59e0b', priority: 2 },
+    { id: 'toilet', name: '如厕协助', icon: 'ri-user-location-line', color: '#3b82f6', priority: 3 },
+    { id: 'medication', name: '用药咨询', icon: 'ri-capsule-line', color: '#10b981', priority: 4 },
+    { id: 'infusion', name: '输液异常', icon: 'ri-drop-line', color: '#f59e0b', priority: 2 },
+    { id: 'device', name: '设备故障', icon: 'ri-tools-line', color: '#64748b', priority: 5 },
+    { id: 'other', name: '其他需求', icon: 'ri-question-line', color: '#8b5cf6', priority: 6 },
+];
+
+// 呼叫器状态
+const CALL_STATUS = {
+    PENDING: 'pending',       // 待响应
+    ACCEPTED: 'accepted',     // 已接单
+    PROCESSING: 'processing', // 处理中
+    COMPLETED: 'completed',   // 已完成
+    CANCELLED: 'cancelled'    // 已取消
+};
+
+// 模拟呼叫器数据
+let MOCK_CALLS = [
+    {
+        id: 'CALL001',
+        bed: '03',
+        patientName: '李志强',
+        reason: 'pain',
+        reasonName: '疼痛不适',
+        status: 'pending',
+        callTime: new Date(Date.now() - 2 * 60 * 1000).toISOString(), // 2分钟前
+        acceptTime: null,
+        completeTime: null,
+        nurseId: null,
+        nurseName: null,
+        responseDuration: null,
+        totalDuration: null,
+        notes: ''
+    },
+    {
+        id: 'CALL002',
+        bed: '09',
+        patientName: '周丽华',
+        reason: 'infusion',
+        reasonName: '输液异常',
+        status: 'accepted',
+        callTime: new Date(Date.now() - 5 * 60 * 1000).toISOString(), // 5分钟前
+        acceptTime: new Date(Date.now() - 3 * 60 * 1000).toISOString(), // 3分钟前
+        completeTime: null,
+        nurseId: 'N001',
+        nurseName: '张丽',
+        responseDuration: 120, // 2分钟响应
+        totalDuration: null,
+        notes: '输液管有气泡'
+    },
+    {
+        id: 'CALL003',
+        bed: '01',
+        patientName: '王建国',
+        reason: 'emergency',
+        reasonName: '紧急呼叫',
+        status: 'processing',
+        callTime: new Date(Date.now() - 8 * 60 * 1000).toISOString(), // 8分钟前
+        acceptTime: new Date(Date.now() - 6 * 60 * 1000).toISOString(), // 6分钟前
+        completeTime: null,
+        nurseId: 'N002',
+        nurseName: '王芳',
+        responseDuration: 120, // 2分钟响应
+        totalDuration: null,
+        notes: '胸闷气短'
+    },
+    {
+        id: 'CALL004',
+        bed: '12',
+        patientName: '郑海涛',
+        reason: 'toilet',
+        reasonName: '如厕协助',
+        status: 'completed',
+        callTime: new Date(Date.now() - 15 * 60 * 1000).toISOString(), // 15分钟前
+        acceptTime: new Date(Date.now() - 13 * 60 * 1000).toISOString(), // 13分钟前
+        completeTime: new Date(Date.now() - 5 * 60 * 1000).toISOString(), // 5分钟前
+        nurseId: 'N001',
+        nurseName: '张丽',
+        responseDuration: 120, // 2分钟响应
+        totalDuration: 600, // 10分钟总时长
+        notes: '协助如厕完成'
+    },
+    {
+        id: 'CALL005',
+        bed: '06',
+        patientName: '赵美玲',
+        reason: 'medication',
+        reasonName: '用药咨询',
+        status: 'completed',
+        callTime: new Date(Date.now() - 25 * 60 * 1000).toISOString(), // 25分钟前
+        acceptTime: new Date(Date.now() - 23 * 60 * 1000).toISOString(), // 23分钟前
+        completeTime: new Date(Date.now() - 18 * 60 * 1000).toISOString(), // 18分钟前
+        nurseId: 'N003',
+        nurseName: '刘婷',
+        responseDuration: 120, // 2分钟响应
+        totalDuration: 300, // 5分钟总时长
+        notes: '解答用药疑问'
+    }
+];
+
+// 护士列表
+const MOCK_NURSES = [
+    { id: 'N001', name: '张丽', level: 'N3', status: 'online' },
+    { id: 'N002', name: '王芳', level: 'N2', status: 'online' },
+    { id: 'N003', name: '刘婷', level: 'N3', status: 'online' },
+    { id: 'N004', name: '赵萍', level: 'N1', status: 'busy' },
+    { id: 'N005', name: '孙悦', level: 'N2', status: 'offline' },
+];
+
+// 呼叫统计
+let CALL_STATISTICS = {
+    today: {
+        total: 23,
+        completed: 18,
+        pending: 1,
+        processing: 1,
+        avgResponseTime: 95, // 平均响应时间（秒）
+        avgTotalTime: 380,   // 平均总处理时间（秒）
+        byReason: {
+            emergency: 2,
+            pain: 5,
+            toilet: 8,
+            medication: 4,
+            infusion: 3,
+            device: 0,
+            other: 1
+        }
+    },
+    history: []
+};
